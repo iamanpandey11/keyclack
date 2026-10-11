@@ -1,6 +1,7 @@
-import { app, BrowserWindow, ipcMain, globalShortcut } from 'electron'
+import { app, BrowserWindow, ipcMain, globalShortcut, Menu } from 'electron'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import fs from 'node:fs'
 import { SettingsStore } from './store'
 import { KeyboardHookManager } from './keyboardHook'
 import { SystemTrayManager } from './tray'
@@ -19,12 +20,22 @@ process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL
   ? path.join(process.env.APP_ROOT, 'public')
   : RENDERER_DIST
 
-// Enforce single application instance
-const gotSingleInstanceLock = app.requestSingleInstanceLock()
-if (!gotSingleInstanceLock) {
-  app.quit()
-  process.exit(0)
+// Enforce single application instance for production builds
+if (app.isPackaged) {
+  const gotSingleInstanceLock = app.requestSingleInstanceLock()
+  if (!gotSingleInstanceLock) {
+    app.quit()
+    process.exit(0)
+  }
 }
+
+app.on('second-instance', () => {
+  if (win) {
+    if (win.isMinimized()) win.restore()
+    win.show()
+    win.focus()
+  }
+})
 
 let win: BrowserWindow | null = null
 let settingsStore: SettingsStore | null = null
@@ -61,14 +72,19 @@ function createWindow(): void {
   settingsStore = new SettingsStore()
   const initialSettings = settingsStore.getSettings()
 
+  const icoPath = path.join(process.env.VITE_PUBLIC, 'icon.ico')
+  const pngPath = path.join(process.env.VITE_PUBLIC, 'keyclack-icon.png')
+  const selectedIcon = fs.existsSync(icoPath) ? icoPath : pngPath
+
   win = new BrowserWindow({
     width: 980,
     height: 740,
     minWidth: 840,
     minHeight: 620,
     title: 'KeyClack — Mechanical Keyboard Sounds',
-    icon: path.join(process.env.VITE_PUBLIC, 'electron-vite.svg'),
+    icon: selectedIcon,
     backgroundColor: '#0c0a13',
+    autoHideMenuBar: true,
     show: !initialSettings.startMinimized && !process.argv.includes('--hidden'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.mjs'),
@@ -79,6 +95,14 @@ function createWindow(): void {
     },
   })
 
+  // Completely eliminate the default Electron menu bar ("File Edit View Window Help")
+  Menu.setApplicationMenu(null)
+
+  // Enforce the title even if page document.title changes
+  win.webContents.on('did-finish-load', () => {
+    win?.setTitle('KeyClack — Mechanical Keyboard Sounds')
+  })
+
   // Prevent closing when minimizeToTray is enabled
   win.on('close', (event) => {
     if (!isQuitting && settingsStore?.getSettings().minimizeToTray) {
@@ -87,14 +111,6 @@ function createWindow(): void {
     }
   })
 
-  // Handle single instance focus
-  app.on('second-instance', () => {
-    if (win) {
-      if (win.isMinimized()) win.restore()
-      win.show()
-      win.focus()
-    }
-  })
 
   // Initialize keyboard hook
   keyboardHookManager = new KeyboardHookManager(

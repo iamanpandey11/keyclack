@@ -24,9 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="app-header">
       <div className="header-brand">
-        <div className="logo-icon">
-          <span className="key-cap">K</span>
-        </div>
+        <img src="/keyclack-icon.png" alt="KeyClack" className="header-logo-img" width="30" height="30" />
         <div className="brand-text">
           <span className="brand-title">KEYCLACK</span>
           <span className="brand-version">v1.0.0</span>

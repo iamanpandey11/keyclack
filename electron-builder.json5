@@ -16,10 +16,17 @@
     "node_modules/uiohook-napi"
   ],
   "win": {
+    "icon": "build/icon.ico",
     "signAndEditExecutable": false,
     "target": [
       {
         "target": "dir",
+        "arch": [
+          "x64"
+        ]
+      },
+      {
+        "target": "portable",
         "arch": [
           "x64"
         ]
@@ -31,7 +38,7 @@
         ]
       }
     ],
-    "artifactName": "${productName}-Windows-${version}-${target}.${ext}"
+    "artifactName": "${productName}-Windows-${version}-Setup.${ext}"
   },
   "nsis": {
     "oneClick": false,

@@ -21,9 +21,12 @@ export class SystemTrayManager {
 
   private initializeTray(): void {
     try {
-      const iconPath = path.join(process.env.VITE_PUBLIC, 'electron-vite.svg')
-      // Create a nativeImage for the tray
-      let trayIcon = nativeImage.createFromPath(iconPath)
+      const icoPath = path.join(process.env.VITE_PUBLIC, 'icon.ico')
+      const pngPath = path.join(process.env.VITE_PUBLIC, 'keyclack-icon.png')
+      let trayIcon = nativeImage.createFromPath(icoPath)
+      if (trayIcon.isEmpty()) {
+        trayIcon = nativeImage.createFromPath(pngPath)
+      }
       if (trayIcon.isEmpty()) {
         trayIcon = nativeImage.createEmpty()
       }

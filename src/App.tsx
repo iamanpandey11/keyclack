@@ -128,7 +128,7 @@ export function App() {
 
       unsubKey = window.keyclack.onKeyDetected((event) => {
         const elapsed = performance.now() - lastWindowKeyDownTimeRef.current
-        if (elapsed < 50) 
+        if (elapsed < 50) return
         setLastKey(event)
       })
 
@@ -270,6 +270,20 @@ export function App() {
 
         {activeTab === 'about' && <AboutView />}
       </main>
+
+      <footer className="app-footer">
+        <div className="footer-content">
+          <div className="footer-brand">
+            <span className="footer-title">KeyClack</span>
+            <span className="footer-heart">Made with ❤️ for mechanical keyboard enthusiasts</span>
+          </div>
+          <div className="footer-status">
+            <span className="footer-badge">v1.0.0</span>
+            <span className="footer-dot">•</span>
+            <span className="footer-privacy">100% Offline &amp; Safe</span>
+          </div>
+        </div>
+      </footer>
     </div>
   )
 }
