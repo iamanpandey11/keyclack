@@ -44,6 +44,9 @@ contextBridge.exposeInMainWorld('keyclack', {
   close: () => {
     ipcRenderer.send('window:close')
   },
+  quit: () => {
+    ipcRenderer.send('app:quit')
+  },
 })
 
 // Retain legacy ipcRenderer mapping for safety

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { AppSettings } from '../types/index'
-import { RotateCcw, Check, Sparkles } from 'lucide-react'
+import { RotateCcw, Check, Sparkles, Power } from 'lucide-react'
 
 interface SettingsViewProps {
   settings: AppSettings
@@ -194,6 +194,31 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button className="btn btn-danger" onClick={onResetSettings}>
               <RotateCcw size={14} />
               <span>Reset All Settings</span>
+            </button>
+          </div>
+        </section>
+
+        {/* Exit Application */}
+        <section className="card settings-card">
+          <div className="flex-between">
+            <div>
+              <h3 className="section-title">Exit Application</h3>
+              <p className="setting-description">
+                Completely terminate KeyClack and stop all background audio and keyboard listeners.
+              </p>
+            </div>
+            <button
+              className="btn btn-danger"
+              onClick={() => {
+                if (window.keyclack?.quit) {
+                  window.keyclack.quit()
+                } else {
+                  window.keyclack?.close()
+                }
+              }}
+            >
+              <Power size={14} />
+              <span>Quit KeyClack</span>
             </button>
           </div>
         </section>

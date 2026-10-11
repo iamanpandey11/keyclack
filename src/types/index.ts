@@ -72,6 +72,7 @@ export interface KeyclackAPI {
   onSettingsChanged: (callback: (settings: AppSettings) => void) => () => void
   minimize: () => void
   close: () => void
+  quit: () => void
 }
 
 declare global {

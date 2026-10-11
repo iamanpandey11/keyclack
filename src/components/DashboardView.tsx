@@ -1,7 +1,7 @@
 import React from 'react'
 import { AppSettings, KeyDetectedEvent } from '../types/index'
 import { PROFILES_DATA } from '../utils/profilesData'
-import { Volume2, Play, ShieldCheck, Sparkles, Sliders } from 'lucide-react'
+import { Volume2, VolumeX, Play, ShieldCheck, Sparkles, Sliders, Power } from 'lucide-react'
 
 interface DashboardViewProps {
   settings: AppSettings
@@ -22,6 +22,59 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="view-container dashboard-view">
+      {/* Master Start / Stop & Status Controller Card */}
+      <section className={`card master-control-card ${settings.enabled ? 'is-active' : 'is-paused'}`}>
+        <div className="master-control-content">
+          <div className="master-status-indicator">
+            <span className={`master-pulse-dot ${settings.enabled ? 'active' : 'paused'}`} />
+            <div>
+              <div className="master-status-title">
+                {settings.enabled ? 'Sound Engine: Active & Playing' : 'Sound Engine: Paused & Muted'}
+              </div>
+              <div className="master-status-subtitle">
+                {settings.enabled
+                  ? 'KeyClack is listening to keystrokes. Press F9 anytime to pause.'
+                  : 'Keystrokes are silent. Click the button or press F9 anytime to resume.'}
+              </div>
+            </div>
+          </div>
+
+          <div className="master-control-buttons">
+            <button
+              className={`btn ${settings.enabled ? 'btn-pause' : 'btn-resume'}`}
+              onClick={() => onUpdateSettings({ enabled: !settings.enabled })}
+            >
+              {settings.enabled ? (
+                <>
+                  <VolumeX size={18} />
+                  <span>Pause Sounds (Mute)</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 size={18} />
+                  <span>Start Sounds (Enable)</span>
+                </>
+              )}
+            </button>
+
+            <button
+              className="btn btn-quit-outline"
+              onClick={() => {
+                if (window.keyclack?.quit) {
+                  window.keyclack.quit()
+                } else {
+                  window.keyclack?.close()
+                }
+              }}
+              title="Close and completely exit KeyClack"
+            >
+              <Power size={16} />
+              <span>Quit App</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
       <div className="dashboard-grid">
         {/* Main Status & Active Switch Card */}
         <section className="card hero-status-card">

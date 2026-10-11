@@ -18,7 +18,11 @@ export const Header: React.FC<HeaderProps> = ({
   }
 
   const handleClose = () => {
-    window.keyclack?.close()
+    if (window.keyclack?.quit) {
+      window.keyclack.quit()
+    } else {
+      window.keyclack?.close()
+    }
   }
 
   return (
@@ -40,18 +44,18 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           className={`quick-power-btn ${settings.enabled ? 'is-enabled' : 'is-muted'}`}
           onClick={onToggleEnabled}
-          title={settings.enabled ? 'Mute KeyClack' : 'Enable KeyClack'}
+          title={settings.enabled ? 'Pause / Mute KeyClack (F9)' : 'Start / Enable KeyClack (F9)'}
         >
           {settings.enabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-          <span>{settings.enabled ? 'Sounds ON' : 'Muted'}</span>
+          <span>{settings.enabled ? 'Sounds ON' : 'Paused'}</span>
           <Power size={14} className="power-icon" />
         </button>
 
         <div className="window-controls">
-          <button className="win-btn" onClick={handleMinimize} title="Minimize to Tray">
+          <button className="win-btn" onClick={handleMinimize} title="Minimize to Taskbar">
             <Minus size={14} />
           </button>
-          <button className="win-btn win-btn-close" onClick={handleClose} title="Close to Tray">
+          <button className="win-btn win-btn-close" onClick={handleClose} title="Quit KeyClack Completely">
             <X size={14} />
           </button>
         </div>

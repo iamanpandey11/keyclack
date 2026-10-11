@@ -103,12 +103,9 @@ function createWindow(): void {
     win?.setTitle('KeyClack — Mechanical Keyboard Sounds')
   })
 
-  // Prevent closing when minimizeToTray is enabled
-  win.on('close', (event) => {
-    if (!isQuitting && settingsStore?.getSettings().minimizeToTray) {
-      event.preventDefault()
-      win?.hide()
-    }
+  // When window close is triggered, quit the application cleanly
+  win.on('close', () => {
+    isQuitting = true
   })
 
 
@@ -192,11 +189,13 @@ function createWindow(): void {
   })
 
   ipcMain.on('window:close', () => {
-    if (settingsStore?.getSettings().minimizeToTray) {
-      win?.hide()
-    } else {
-      win?.close()
-    }
+    isQuitting = true
+    app.quit()
+  })
+
+  ipcMain.on('app:quit', () => {
+    isQuitting = true
+    app.quit()
   })
 
   if (VITE_DEV_SERVER_URL) {
@@ -217,9 +216,7 @@ app.on('will-quit', () => {
 })
 
 app.on('window-all-closed', () => {
-  if (!settingsStore?.getSettings().minimizeToTray) {
-    app.quit()
-  }
+  app.quit()
 })
 
 app.on('activate', () => {
