@@ -2,6 +2,8 @@
   "name": "keyclack",
   "private": true,
   "version": "1.0.0",
+  "description": "Mechanical keyboard switch acoustics for Windows",
+  "author": "Aman Pandey",
   "type": "module",
   "scripts": {
     "dev": "vite",

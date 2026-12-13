@@ -41,7 +41,6 @@ let win: BrowserWindow | null = null
 let settingsStore: SettingsStore | null = null
 let keyboardHookManager: KeyboardHookManager | null = null
 let systemTrayManager: SystemTrayManager | null = null
-let isQuitting = false
 
 function registerGlobalShortcut(): void {
   if (!settingsStore) return
@@ -105,7 +104,7 @@ function createWindow(): void {
 
   // When window close is triggered, quit the application cleanly
   win.on('close', () => {
-    isQuitting = true
+    app.quit()
   })
 
 
@@ -189,12 +188,10 @@ function createWindow(): void {
   })
 
   ipcMain.on('window:close', () => {
-    isQuitting = true
     app.quit()
   })
 
   ipcMain.on('app:quit', () => {
-    isQuitting = true
     app.quit()
   })
 
@@ -204,10 +201,6 @@ function createWindow(): void {
     win.loadFile(path.join(RENDERER_DIST, 'index.html'))
   }
 }
-
-app.on('before-quit', () => {
-  isQuitting = true
-})
 
 app.on('will-quit', () => {
   keyboardHookManager?.stop()
