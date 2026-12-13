@@ -1,67 +1,98 @@
-# Logs
-logs
+# --- Dependencies ---
+node_modules/
+.pnp
+.pnp.js
+
+# --- Logs & Debug ---
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+.pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist-electron
-dist
-dist-ssr
-release/
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-
-# --- Node.js / Package Managers ---
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.pnpm-debug.log*
-.lerna/
-
-# --- TypeScript Build Outputs ---
-# Blocks the compiled JavaScript code (matches the outDir in tsconfig.json)
+# --- Build & Bundler Outputs ---
 dist/
+dist-electron/
+dist-ssr/
 out/
 build/
+.vite/
+*.tsbuildinfo
 
-# --- Electron Packaging & Builds ---
-# Blocks intermediate build artifacts, but allows the staged latest release installer
+# --- Electron Packaging & Release Binaries ---
 release/
+releases/
 *.exe
-!releases/latest/*.exe
+*.msi
 *.dmg
+*.pkg
 *.app
 *.deb
 *.rpm
+*.AppImage
 *.snap
+*.asar
+*.blockmap
+*.nupkg
 *.zip
+*.7z
 *.tar.gz
 
-# --- Environment & Secrets ---
-# Never commit your API keys or production secrets
-.env
-.env.local
-.env.*.local
-*.pem
+# --- Testing & Lint Caches ---
+coverage/
+.vitest/
+.eslintcache
 
-# --- IDEs and Editors ---
+# --- Media & Raw Asset Files (keep required app assets in public/) ---
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wmv
+*.flv
+*.m4v
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.aac
+*.m4a
+*.wma
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.tiff
+*.tif
+*.ico
+*.icns
+*.psd
+*.ai
+*.fig
+
+# Allow bundled app icons and keyboard sound profiles
+!public/icon.ico
+!public/keyclack-icon.png
+!public/sounds/
+!public/sounds/**
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+
+# --- IDEs & Editors ---
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
@@ -70,18 +101,27 @@ release/
 *.ntvs*
 *.njsproj
 *.sln
-*.swp
+*.sw?
 
-# --- OS Generated Files ---
+# --- OS Generated & Temporary Files ---
 .DS_Store
 .DS_Store?
+._*
 Thumbs.db
 ehthumbs.db
+Desktop.ini
 Icon?
+*.tmp
+*.temp
+*.bak
+*.orig
+*.local
 
-# --- Maintainer & Private Internal Documents ---
+# --- Maintainer, Private & Scratch Files ---
 maintainer-docs/
 private-docs/
 dev-private/
+scratch/
+tmp/
+temp/
 *.private.*
-
